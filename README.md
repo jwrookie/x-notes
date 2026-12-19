@@ -1,8 +1,8 @@
 # X 用户备注
 
-在 X（Twitter）的个人主页、推文和用户列表中显示蓝色备注。点击主页姓名旁的铅笔可以添加备注，点击已有的蓝色标签可以直接编辑。
+在 X（Twitter）的个人主页、推文、引用卡片和用户列表中显示蓝色备注。点击主页姓名旁的铅笔可以添加备注，点击已有的蓝色标签可以直接编辑。
 
-**[安装脚本 v6.1.15.2](https://raw.githubusercontent.com/jwrookie/x-notes/main/twitter-note.user.js)** · [下载 ZIP](https://github.com/jwrookie/x-notes/archive/refs/heads/main.zip) · [查看源码](./twitter-note.user.js)
+**[安装脚本 v6.1.15.4](https://raw.githubusercontent.com/jwrookie/x-notes/main/twitter-note.user.js)** · [下载 ZIP](https://github.com/jwrookie/x-notes/archive/refs/heads/main.zip) · [查看源码](./twitter-note.user.js)
 
 ## 安装
 
@@ -20,7 +20,11 @@
 
 ## 版本与许可
 
-本仓库提供 [pana 原版 6.1.15](https://greasyfork.org/scripts/404587) 的非官方修改版。2026 年 12 月 14 日发布的 6.1.15.2 适配了新版 X 的个人主页、动态时间线和用户列表。主页展示完整备注，列表里的长备注会折叠，悬停可查看全文。
+本仓库提供 [pana 原版 6.1.15](https://greasyfork.org/scripts/404587) 的非官方修改版。
+
+**6.1.15.4（2026 年 12 月 19 日）** 支持在引用卡片中显示原帖作者的备注。点击卡片中的蓝色标签可直接编辑原帖作者的备注，页面会停留在当前推文。
+
+主页展示完整备注，列表里的长备注会折叠，悬停可查看全文。
 
 脚本保留原版外部依赖和 Greasy Fork 更新地址。启用自动更新后，原作者发布的新版本可能覆盖此修改版。
 

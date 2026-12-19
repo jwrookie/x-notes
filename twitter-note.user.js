@@ -5,7 +5,7 @@
 // @namespace           https://greasyfork.org/zh-CN/users/193133-pana
 // @homepage            https://greasyfork.org/zh-CN/users/193133-pana
 // @icon                data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjI0cHgiIGhlaWdodD0iMjRweCIgdmlld0JveD0iMCAwIDI0IDI0IiBhcmlhLWxhYmVsbGVkYnk9Im5ld0ljb25UaXRsZSIgc3Ryb2tlPSJyZ2JhKDI5LDE2MSwyNDIsMS4wMCkiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InNxdWFyZSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgZmlsbD0ibm9uZSIgY29sb3I9InJnYmEoMjksMTYxLDI0MiwxLjAwKSI+IDx0aXRsZSBpZD0ibmV3SWNvblRpdGxlIj5OZXc8L3RpdGxlPiA8cGF0aCBkPSJNMTkgMTRWMjJIMi45OTk5N1Y0SDEzIi8+IDxwYXRoIGQ9Ik0xNy40NjA4IDQuMDM5MjFDMTguMjQxOCAzLjI1ODE3IDE5LjUwODIgMy4yNTgxNiAyMC4yODkyIDQuMDM5MjFMMjAuOTYwOCA0LjcxMDc5QzIxLjc0MTggNS40OTE4NCAyMS43NDE4IDYuNzU4MTcgMjAuOTYwOCA3LjUzOTIxTDExLjU4NTggMTYuOTE0MkMxMS4yMTA3IDE3LjI4OTMgMTAuNzAyIDE3LjUgMTAuMTcxNiAxNy41TDcuNSAxNy41TDcuNSAxNC44Mjg0QzcuNSAxNC4yOTggNy43MTA3MSAxMy43ODkzIDguMDg1NzkgMTMuNDE0MkwxNy40NjA4IDQuMDM5MjFaIi8+IDxwYXRoIGQ9Ik0xNi4yNSA1LjI1TDE5Ljc1IDguNzUiLz4gPC9zdmc+
-// @version             6.1.15.2
+// @version             6.1.15.4
 // @description         Add notes (aliases/tags) for users to help identify and search, and support WebDAV sync
 // @description:zh-CN   为用户添加备注(别名/标签)功能，以帮助识别和搜索，并支持 WebDAV 同步功能
 // @description:zh-TW   為使用者新增備註(別名/標籤)功能，以幫助識別和搜尋，並支援 WebDAV 同步功能
@@ -36,8 +36,8 @@
 
 (function () {
   'use strict';
-  // 2026-12-14 本地修改，适配新版 X 的账号信息和动态时间线。
-  const UPDATED = '2026-12-14';
+  // 2026-12-19 本地修改，适配新版 X 的个人页、时间线和引用卡片。
+  const UPDATED = '2026-12-19';
   const TWITTER_ICON = {
     NOTE_GRAY: 'url(data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjI0cHgiIGhlaWdodD0iMjRweCIgdmlld0JveD0iMCAwIDI0IDI0IiBhcmlhLWxhYmVsbGVkYnk9Im5ld0ljb25UaXRsZSIgc3Ryb2tlPSJyZ2IoMTAxLCAxMTksIDEzNCkiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InNxdWFyZSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgZmlsbD0ibm9uZSIgY29sb3I9InJnYigxMDEsIDExOSwgMTM0KSI+IDx0aXRsZSBpZD0ibmV3SWNvblRpdGxlIj5OZXc8L3RpdGxlPiA8cGF0aCBkPSJNMTkgMTRWMjJIMi45OTk5N1Y0SDEzIi8+IDxwYXRoIGQ9Ik0xNy40NjA4IDQuMDM5MjFDMTguMjQxOCAzLjI1ODE3IDE5LjUwODIgMy4yNTgxNiAyMC4yODkyIDQuMDM5MjFMMjAuOTYwOCA0LjcxMDc5QzIxLjc0MTggNS40OTE4NCAyMS43NDE4IDYuNzU4MTcgMjAuOTYwOCA3LjUzOTIxTDExLjU4NTggMTYuOTE0MkMxMS4yMTA3IDE3LjI4OTMgMTAuNzAyIDE3LjUgMTAuMTcxNiAxNy41TDcuNSAxNy41TDcuNSAxNC44Mjg0QzcuNSAxNC4yOTggNy43MTA3MSAxMy43ODkzIDguMDg1NzkgMTMuNDE0MkwxNy40NjA4IDQuMDM5MjFaIi8+IDxwYXRoIGQ9Ik0xNi4yNSA1LjI1TDE5Ljc1IDguNzUiLz4gPC9zdmc+)',
     NOTE_BLUE: 'url(data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjI0cHgiIGhlaWdodD0iMjRweCIgdmlld0JveD0iMCAwIDI0IDI0IiBhcmlhLWxhYmVsbGVkYnk9Im5ld0ljb25UaXRsZSIgc3Ryb2tlPSJyZ2JhKDI5LDE2MSwyNDIsMS4wMCkiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InNxdWFyZSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgZmlsbD0ibm9uZSIgY29sb3I9InJnYmEoMjksMTYxLDI0MiwxLjAwKSI+IDx0aXRsZSBpZD0ibmV3SWNvblRpdGxlIj5OZXc8L3RpdGxlPiA8cGF0aCBkPSJNMTkgMTRWMjJIMi45OTk5N1Y0SDEzIi8+IDxwYXRoIGQ9Ik0xNy40NjA4IDQuMDM5MjFDMTguMjQxOCAzLjI1ODE3IDE5LjUwODIgMy4yNTgxNiAyMC4yODkyIDQuMDM5MjFMMjAuOTYwOCA0LjcxMDc5QzIxLjc0MTggNS40OTE4NCAyMS43NDE4IDYuNzU4MTcgMjAuOTYwOCA3LjUzOTIxTDExLjU4NTggMTYuOTE0MkMxMS4yMTA3IDE3LjI4OTMgMTAuNzAyIDE3LjUgMTAuMTcxNiAxNy41TDcuNSAxNy41TDcuNSAxNC44Mjg0QzcuNSAxNC4yOTggNy43MTA3MSAxMy43ODkzIDguMDg1NzkgMTMuNDE0MkwxNy40NjA4IDQuMDM5MjFaIi8+IDxwYXRoIGQ9Ik0xNi4yNSA1LjI1TDE5Ljc1IDguNzUiLz4gPC9zdmc+)'
@@ -484,7 +484,8 @@
   function initX() {
     const account = 'span > a[tabindex="-1"][href^="/"]';
     const profile = 'main span > h1';
-    const target = profile + ', ' + account;
+    const quote = 'a[aria-hidden="true"][href*="/status/"] + article [data-anchor-to-hovered-child] span > span[dir="ltr"]';
+    const target = [profile, account, quote].join(', ');
     const rendered = new Map();
     const mentions = new Map();
     const css = document.createElement('style');
@@ -494,10 +495,11 @@
       .x-note-slot:not(.x-note-profile) .note-obj-twitter-blue-tag { display:block; max-width:min(8em,24vw); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:1px 6px; font-size:.9em }
       .x-note-slot button { flex:none; width:26px; height:26px; margin:0; padding:0; background-size:16px; cursor:pointer }
       .x-note-profile button { width:32px; height:32px; background-size:18px }
+      [data-slot="embedded-tweet-frame"] .x-note-slot .note-obj-twitter-blue-tag { pointer-events:auto; position:relative; z-index:1 }
     `;
     document.head.append(css);
 
-    // 从个人页姓名下的账号或作者行的两条同址链接识别身份，避免把正文提及和转发者当成作者。
+    // 根据个人页、引用卡片和普通作者行各自的身份信息定位备注，排除正文提及。
     function identify(el) {
       if (el.localName === 'h1') {
         const row = el.parentElement.nextElementSibling;
@@ -508,6 +510,16 @@
         return {id, name: el.textContent.trim(), host: el.parentElement, profile: true};
       }
       const handle = el.textContent.trim();
+      // 引用卡片的账号是纯文字。只认同一张卡片的原帖链接，核对账号后把备注放在姓名旁。
+      if (el.localName === 'span') {
+        if (!el.matches(quote)) return;
+        const link = el.closest('article').previousElementSibling;
+        const id = link?.pathname?.match(/^\/([a-zA-Z0-9_]{1,15})\/status\/\d+\/?$/)?.[1];
+        const host = el.parentElement.previousElementSibling;
+        const name = host?.querySelector(':scope > [dir="auto"]')?.textContent.trim();
+        if (!id || !name || handle.toLowerCase() !== '@' + id.toLowerCase()) return;
+        return {id: handle.slice(1), name, host};
+      }
       if (!/^@[a-zA-Z0-9_]{1,15}$/.test(handle) || el.pathname.toLowerCase() !== '/' + handle.slice(1).toLowerCase()) return;
       const host = el.parentElement.previousElementSibling;
       const name = host?.querySelector('a[href]');
@@ -550,7 +562,21 @@
         }
       }
       // 点击蓝色标签直接调用原编辑面板，同时阻止冒泡打开推文。
-      slot.querySelector('.' + nameSet.blueTag)?.addEventListener('click', event => {
+      const tag = slot.querySelector('.' + nameSet.blueTag);
+      // X 将引用区整体当作跳转链接。单独标记备注按钮，使点击或按键只打开编辑面板。
+      if (tag && el.matches(quote)) {
+        tag.setAttribute('data-navigation-stop', '');
+        tag.setAttribute('role', 'button');
+        tag.tabIndex = 0;
+        tag.addEventListener('pointerdown', event => event.stopPropagation());
+        tag.addEventListener('keydown', event => {
+          if (event.key !== 'Enter' && event.key !== ' ') return;
+          event.stopPropagation();
+          event.preventDefault();
+          tag.click();
+        });
+      }
+      tag?.addEventListener('click', event => {
         event.stopPropagation();
         event.preventDefault();
         noteObj.createNoteBtn(id, name).click();
